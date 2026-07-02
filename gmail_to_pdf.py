@@ -16,7 +16,12 @@ from reportlab.lib.enums import TA_CENTER
 # Define paths and scope
 SCOPES = ['https://mail.google.com/']
 TOKEN_PATH = 'token.pickle'
-CREDENTIALS_PATH = 'client_secret_506609237261-52d28req3sbgovo8i3f0cis3kv5b4e9a.apps.googleusercontent.com.json'
+
+# Dynamically locate the client secret file if it exists to avoid hardcoding specific user client IDs
+import glob
+secret_files = glob.glob('client_secret_*.json')
+CREDENTIALS_PATH = secret_files[0] if secret_files else 'client_secret.json'
+
 OUTPUT_DIR = r"D:\Current\Personal\New Job 2026\Resume 2026v7\Job Postings"
 
 def authenticate_gmail():
